@@ -2,6 +2,10 @@ package org.example;
 
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 public class Koans {
 
@@ -24,6 +28,20 @@ public class Koans {
     }
 
     public static double[] randomSum(int n){
-        
+        return  IntStream.range(0,n)
+                .mapToDouble( x -> Math.random())
+                .toArray();
+    }
+
+    public static double dotProduct(double[] v1, double[] v2){
+        return IntStream.range(0, v1.length)
+                .mapToDouble(i -> v1[i]*v2[i])
+                .sum();
+    }
+
+    public static Map<Integer, List<String>>stringsForLength(Collection<String> strings){
+        return strings.stream()
+                .distinct()
+                .collect(Collectors.groupingBy(String::length));
     }
 }
