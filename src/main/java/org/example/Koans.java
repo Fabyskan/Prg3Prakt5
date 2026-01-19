@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+import java.util.stream.LongStream;
 
 public class Koans {
 
@@ -44,4 +45,23 @@ public class Koans {
                 .distinct()
                 .collect(Collectors.groupingBy(String::length));
     }
+
+    public static LongStream collatzSeries(long start) {
+        return LongStream.concat(
+                LongStream.iterate(start, n -> n > 1, n -> n % 2 == 0 ? n / 2 : 3 * n + 1),
+                LongStream.of(1)
+        );
+    }
+
+//    public static LongStream collatzTruncated(int start)
+//
+//
+//    public static boolean collatzOrbit(int start)
+//
+//
+//    public static boolean collatzTrueForLimit(int limit)
+
+//
+
+
 }
